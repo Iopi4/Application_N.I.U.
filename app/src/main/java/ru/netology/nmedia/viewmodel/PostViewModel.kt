@@ -9,13 +9,13 @@ class PostViewModel: ViewModel() {
     private val repository: PostRepository = PostRepositoryInMemory() //Наследуемся от PostRepository, Реализуем через PostRepositoryInMemory
     //private нужен, что бы только через ViewModel можно было взаимодействовать с методами get() и like()
 
-    val data = repository.get() //подписались на изменение данных через репозиторий и кладем их в переменную data
+    val data = repository.getAll() //подписались на изменение данных через репозиторий и кладем их в переменную data
 
-    fun like(){ //вызываем метод like через репозиторий
-        repository.like()
+    fun likeById(id: Long){ //вызываем метод like через репозиторий
+        repository.likedById(id)
     }
 
-    fun share(){ //вызываем метод share через репозиторий
-        repository.share()
+    fun shareById(id: Long){ //вызываем метод share через репозиторий
+        repository.shareById(id)
     }
 }

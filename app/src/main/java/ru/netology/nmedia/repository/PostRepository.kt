@@ -4,12 +4,12 @@ import androidx.lifecycle.LiveData
 import ru.netoligy.nmedia.dto.Post
 
 interface PostRepository {
-    fun get(): LiveData<Post>
+    fun getAll(): LiveData<List<Post>>
     //LiveData — это интерфейс только для чтения.
     //Позволяет объектам использующим MutableLiveData подписаться на изменения в объектах класса Post.
-    fun like()
+    fun likedById(id: Long)
 
-    fun share()
+    fun shareById(id: Long)
     /**
      * PostRepository нужен, чтобы изменять данные можно было только через методы этого репозитория, например like()
      */

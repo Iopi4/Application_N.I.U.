@@ -9,22 +9,24 @@ import androidx.core.view.WindowInsetsCompat
 import ru.netology.nmedia.Components.formatCount
 import ru.netology.nmedia.R
 import ru.netology.nmedia.databinding.ActivityMainBinding
+import ru.netology.nmedia.databinding.CardPostBinding
 import ru.netology.nmedia.viewmodel.PostViewModel
 
 class MainActivity : AppCompatActivity() {
 
     //создадим ссылку на ViewModel
     private val viewModel: PostViewModel by viewModels()
+    private lateinit var binding: ActivityMainBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge() //Что бы вся поверхность экрана использовалась в приложении
-        setContentView(R.layout.activity_main)
-        val binding = ActivityMainBinding.inflate(layoutInflater)
-        val padding = resources.getDimensionPixelSize(R.dimen.common_spacing)
 
+        enableEdgeToEdge() //Что бы вся поверхность экрана использовалась в приложении
+
+        binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        val padding = resources.getDimensionPixelSize(R.dimen.common_spacing)
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(
@@ -37,32 +39,34 @@ class MainActivity : AppCompatActivity() {
         }
 
         //Подписываемся на данные, вызываем функцию observe, в нее передадим то,что отслеживает жизненный цикл Activity, ее текущее значение это this
-        viewModel.data.observe(this) { post ->
-            //Для того, что бы часто не использовать binding можно поместить его в with()
-            with(binding) {
-                //Надо привязать текстовую информацию поста к нашим Вьюшкам
-                author.text = post.author
-                published.text = post.published
-                content.text = post.content
-                countLike.text = formatCount(post.likes)
-                countShare.text = formatCount(post.shares)
-                countView.text = formatCount(post.views)
+        viewModel.data.observe(this) { posts ->
+            // 1. Очищаем контейнер перед обновлением (чтобы не дублировать карточки)
+            binding.container.removeAllViews()
+            // 2. Проходимся по каждому посту
+            posts.forEach { post ->
+                CardPostBinding.inflate(layoutInflater, binding.container, true).apply {
+                    author.text = post.author
+                    published.text = post.published
+                    content.text = post.content
+                    countLike.text = formatCount(post.likes)
+                    countShare.text = formatCount(post.shares)
+                    countView.text = formatCount(post.views)
 
-                iconLike.setImageResource(
-                    if (post.likedByMe) {
-                        R.drawable.ic_like_full
-                    } else {
-                        R.drawable.ic_like_border
+                    iconLike.setImageResource(
+                        if (post.likedByMe) {
+                            R.drawable.ic_like_full
+                        } else {
+                            R.drawable.ic_like_border
+                        }
+                    )
+                    iconLike.setOnClickListener {
+                        viewModel.likeById(post.id)
                     }
-                )
-            }
-            //Вызываем метод для работы с лайками в слушателе нажатий
-            binding.iconLike.setOnClickListener {
-                viewModel.like() //Вызываем метод для работы с лайками в слушателе нажатий
-            }
-            //слушатель нажатия на кнопку iconShare
-            binding.iconShare.setOnClickListener {
-                viewModel.share() //Вызываем метод для работы с репостами в слушателе нажатий
+
+                    iconShare.setOnClickListener {
+                        viewModel.shareById(post.id)
+                    }
+                }
             }
         }
     }
