@@ -25,8 +25,8 @@ fun formatCount(count: Int): String {
 
         count < 1_000_000 -> {
             // 10K, 11K ... 999K
-            val tenths = count / 1000
-            "${tenths / 10}.${tenths % 10}K"
+            val tenths = count / 100
+            "${tenths / 10}K"
         }
 
         else -> {
