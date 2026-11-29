@@ -1,6 +1,4 @@
-package ru.netology.nmedia
-
-import kotlin.math.roundToInt
+package ru.netology.nmedia.Components
 
 /**
  * Функция, которая по параметру-числу выдает его краткую запись в виде строки.

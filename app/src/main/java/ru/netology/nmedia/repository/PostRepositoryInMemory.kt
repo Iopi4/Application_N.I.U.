@@ -3,7 +3,6 @@ package ru.netology.nmedia.repository
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import ru.netoligy.nmedia.dto.Post
-import ru.netology.nmedia.formatCount
 
 
 class PostRepositoryInMemory :

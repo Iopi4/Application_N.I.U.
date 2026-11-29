@@ -1,4 +1,4 @@
-package ru.netology.nmedia
+package ru.netology.nmedia.activity
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
@@ -6,6 +6,8 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import ru.netology.nmedia.Components.formatCount
+import ru.netology.nmedia.R
 import ru.netology.nmedia.databinding.ActivityMainBinding
 import ru.netology.nmedia.viewmodel.PostViewModel
 
@@ -53,25 +55,15 @@ class MainActivity : AppCompatActivity() {
                         R.drawable.ic_like_border
                     }
                 )
-                //слушатель нажатия на кнопку iconLike
-                iconLike.setOnClickListener {
-                    viewModel.like() //Вызываем метод для работы с лайками в слушателе нажатий
-                    iconLike.setImageResource(
-                        if (post.likedByMe) {
-                            R.drawable.ic_like_full
-                        } else {
-                            R.drawable.ic_like_border
-                        }
-                    )
-                    countLike.text = formatCount(post.likes)
-                }
-
-                //слушатель нажатия на кнопку iconShare
-                iconShare.setOnClickListener {
-                    viewModel.share() //Вызываем метод для работы с репостами в слушателе нажатий
-                }
             }
-
+            //Вызываем метод для работы с лайками в слушателе нажатий
+            binding.iconLike.setOnClickListener {
+                viewModel.like() //Вызываем метод для работы с лайками в слушателе нажатий
+            }
+            //слушатель нажатия на кнопку iconShare
+            binding.iconShare.setOnClickListener {
+                viewModel.share() //Вызываем метод для работы с репостами в слушателе нажатий
+            }
         }
     }
 }
