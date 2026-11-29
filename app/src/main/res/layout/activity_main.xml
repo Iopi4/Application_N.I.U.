@@ -48,8 +48,8 @@
     <!-- Кнопка меню -->
     <ImageButton
         android:id="@+id/menu"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
+        android:layout_width="@dimen/size_icon"
+        android:layout_height="@dimen/size_icon"
         android:background="@android:color/transparent"
         android:contentDescription="@string/description_post_menu"
         android:src="@drawable/ic_menu"
