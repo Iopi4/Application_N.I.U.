@@ -5,6 +5,7 @@ import ru.netoligy.nmedia.dto.Post
 
 interface PostRepository {
     fun getAll(): LiveData<List<Post>>
+
     //LiveData — это интерфейс только для чтения.
     //Позволяет объектам использующим MutableLiveData подписаться на изменения в объектах класса Post.
     fun likedById(id: Long)

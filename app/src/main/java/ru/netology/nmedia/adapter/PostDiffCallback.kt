@@ -8,7 +8,7 @@ import ru.netoligy.nmedia.dto.Post
  * т.е. указываем объект сравнения,  внашем случае это [Post]
  */
 
-object PostDiffCallback : DiffUtil.ItemCallback<Post>(){
+object PostDiffCallback : DiffUtil.ItemCallback<Post>() {
     //переопределяем метод. Сравниваем id старого поста с новым постом.
     override fun areItemsTheSame(oldItem: Post, newItem: Post) = oldItem.id == newItem.id
 

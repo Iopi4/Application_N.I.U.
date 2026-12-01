@@ -29,10 +29,10 @@ class PostViewHolder(
     private val onShareListener: OnShareListener,
 
     //передадим разметку binding родительскому (базовому) классу
-    ) : RecyclerView.ViewHolder(binding.root) {
+) : RecyclerView.ViewHolder(binding.root) {
     //Метод связывания fun bind (post: Post) у которого аргументом является конкретный тип данных и
     //мы разметку binding заполняем этими данными
-    fun bind (post: Post) {
+    fun bind(post: Post) {
         binding.apply {
             author.text = post.author
             published.text = post.published

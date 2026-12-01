@@ -7,7 +7,6 @@ import androidx.recyclerview.widget.RecyclerView
 import ru.netoligy.nmedia.dto.Post
 import ru.netology.nmedia.databinding.CardPostBinding
 
-
 /**
  * [typealias] это переобозначение типов.
  * (post: Post) -> Unit это лабмда выражение, которой в качестве аргумента должна быть передана функция
@@ -23,7 +22,7 @@ typealias OnShareListener = (post: Post) -> Unit    //тип для callback'a
  * RecyclerView — этот способ позволяет отображать данные «лимитировано».
  * recycling (переиспользование) существующих View */
 
-class PostAdapter (
+class PostAdapter(
     private val onLikeListener: OnLikeListener,
     private val onShareListener: OnShareListener
     //наследуемся от [ListAdapter] передаем ему два параметра
