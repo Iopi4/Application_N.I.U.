@@ -6,10 +6,11 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import ru.netology.nmedia.Components.formatCount
+import androidx.recyclerview.widget.RecyclerView
 import ru.netology.nmedia.R
+import ru.netology.nmedia.adapter.PostAdapter
+import ru.netology.nmedia.adapter.PostViewHolder
 import ru.netology.nmedia.databinding.ActivityMainBinding
-import ru.netology.nmedia.databinding.CardPostBinding
 import ru.netology.nmedia.viewmodel.PostViewModel
 
 class MainActivity : AppCompatActivity() {
@@ -38,36 +39,24 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
+        //Создадим адаптер
+        val adapter = PostAdapter(
+            onLikeListener = { viewModel.likeById(it.id) },
+            onShareListener = {viewModel.shareById(it.id)}
+        )
+        //далее ссылаемся на разметку поста в виде списка List, который в свойю очередь ссылается на разметку card-post и передаем ему созданный нами adapter
+        binding.List.adapter = adapter
+
+
         //Подписываемся на данные, вызываем функцию observe, в нее передадим то,что отслеживает жизненный цикл Activity, ее текущее значение это this
         viewModel.data.observe(this) { posts ->
-            // 1. Очищаем контейнер перед обновлением (чтобы не дублировать карточки)
-            binding.container.removeAllViews()
-            // 2. Проходимся по каждому посту
-            posts.forEach { post ->
-                CardPostBinding.inflate(layoutInflater, binding.container, true).apply {
-                    author.text = post.author
-                    published.text = post.published
-                    content.text = post.content
-                    countLike.text = formatCount(post.likes)
-                    countShare.text = formatCount(post.shares)
-                    countView.text = formatCount(post.views)
-
-                    iconLike.setImageResource(
-                        if (post.likedByMe) {
-                            R.drawable.ic_like_full
-                        } else {
-                            R.drawable.ic_like_border
-                        }
-                    )
-                    iconLike.setOnClickListener {
-                        viewModel.likeById(post.id)
-                    }
-
-                    iconShare.setOnClickListener {
-                        viewModel.shareById(post.id)
-                    }
-                }
-            }
+           // у этого адаптера мы список [List] обновляем на список постов из LiveData
+            adapter.list = posts
         }
+
+        /**
+         * Получается, что у нас разметки [RecyclerView] , внутри него мы написали адаптер [PostAdapter], а внутри адаптера у нас [PostViewHolder]
+         */
+
     }
 }

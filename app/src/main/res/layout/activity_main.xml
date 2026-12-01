@@ -1,20 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="@dimen/common_spacing"
     tools:context=".activity.MainActivity">
 
-    <LinearLayout
-        android:id="@+id/container"
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/List"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="@dimen/common_spacing">
-        <!-- Сюда код будет добавлять карточки -->
-    </LinearLayout>
+        android:padding="@dimen/common_spacing"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        tools:listitem="@layout/card_post" />
+    <!-- LinearLayoutManager указывает как мы будем отображать элементы, Друг под другом.
+    @layout/card_post - разметка элементов экрана -->
 
-</ScrollView>
+        <!-- Сюда код будет добавлять карточки -->
+
+
+</FrameLayout>

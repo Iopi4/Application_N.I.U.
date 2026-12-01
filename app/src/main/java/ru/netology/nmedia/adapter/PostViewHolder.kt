@@ -1,0 +1,60 @@
+package ru.netology.nmedia.adapter
+
+import androidx.recyclerview.widget.RecyclerView
+import ru.netoligy.nmedia.dto.Post
+import ru.netology.nmedia.Components.formatCount
+import ru.netology.nmedia.R
+import ru.netology.nmedia.databinding.CardPostBinding
+
+/**
+ * Класс [PostViewHolder] который хранит уже информацию от View.
+ * Он наследуется от стандартного класса [androidx.recyclerview.widget.RecyclerView.ViewHolder]
+ * и передаем ему разметку [ru.netology.nmedia.databinding.CardPostBinding] и слушатели нажатий [OnLikeListener] [OnShareListener]
+ *
+ * Ключевые моменты:
+ * 1. При увеличении количества элементов в списке количество создаваемых
+ * ViewHolder’ов будет меньше, чем размер списка.
+ * 2. В Java и Kotlin внутри интерфейсов и классов можно объявлять другие
+ * интерфейсы и классы. Доступ к именам подобных классов осуществляется
+ * через точку: RecyclerView.Adapter (смотри [PostAdapter])
+ *
+ * Важно: всегда в bind переназначайте все поля, а не только те, которые отличаются
+ * от значения по умолчанию (иначе получите «предыдущую» версию View).
+ */
+
+
+class PostViewHolder(
+    private val binding: CardPostBinding,
+    private val onLikeListener: OnLikeListener,
+    private val onShareListener: OnShareListener,
+
+    //передадим разметку binding родительскому (базовому) классу
+    ) : RecyclerView.ViewHolder(binding.root) {
+    //Метод связывания fun bind (post: Post) у которого аргументом является конкретный тип данных и
+    //мы разметку binding заполняем этими данными
+    fun bind (post: Post) {
+        binding.apply {
+            author.text = post.author
+            published.text = post.published
+            content.text = post.content
+            countLike.text = formatCount(post.likes)
+            countShare.text = formatCount(post.shares)
+            countView.text = formatCount(post.views)
+
+            iconLike.setImageResource(
+                if (post.likedByMe) {
+                    R.drawable.ic_like_full
+                } else {
+                    R.drawable.ic_like_border
+                }
+            )
+            iconLike.setOnClickListener {
+                onLikeListener(post)
+            }
+
+            iconShare.setOnClickListener {
+                onShareListener(post)
+            }
+        }
+    }
+}
