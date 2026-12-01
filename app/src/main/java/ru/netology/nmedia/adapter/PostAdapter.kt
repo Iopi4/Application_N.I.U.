@@ -2,6 +2,7 @@ package ru.netology.nmedia.adapter
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
 import ru.netoligy.nmedia.dto.Post
 import ru.netology.nmedia.databinding.CardPostBinding
@@ -25,15 +26,12 @@ typealias OnShareListener = (post: Post) -> Unit    //тип для callback'a
 class PostAdapter (
     private val onLikeListener: OnLikeListener,
     private val onShareListener: OnShareListener
-) : RecyclerView.Adapter<PostViewHolder>() {
+    //наследуемся от [ListAdapter] передаем ему два параметра
+    // - <T> — тип элементов списка, с которыми будет работать этот адаптер.
+    // - <VH> — класс, расширяющий ViewHolder, который будет использоваться адаптером.
+    //в Аргумент конструктора передаем [PostDiffCallback]
 
-
-        //Формируем спсок со всеми постами
-        var list = emptyList<Post>()
-        set(value) {
-            field = value
-            notifyDataSetChanged() //данные (notifyDataSetChanged уведомляет RecyclerView об изменении данных)
-        }
+) : ListAdapter<Post, PostViewHolder>(PostDiffCallback) {
 
     //функция отвечающая за создание нового View
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PostViewHolder {
@@ -47,10 +45,7 @@ class PostAdapter (
 
     //Метод связывания, метод который заполняет разметку данными текущего поста
     override fun onBindViewHolder(holder: PostViewHolder, position: Int) {
-        val post = list[position]
+        val post = getItem(position)
         holder.bind(post)
     }
-
-    //Метод возвращения количества элементов, что бы адаптер знал сколько в нем элементов всего
-    override fun getItemCount(): Int = list.size
 }

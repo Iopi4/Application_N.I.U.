@@ -50,8 +50,8 @@ class MainActivity : AppCompatActivity() {
 
         //Подписываемся на данные, вызываем функцию observe, в нее передадим то,что отслеживает жизненный цикл Activity, ее текущее значение это this
         viewModel.data.observe(this) { posts ->
-           // у этого адаптера мы список [List] обновляем на список постов из LiveData
-            adapter.list = posts
+           // новый метод submitList для обновления данных в список постов из LiveData
+            adapter.submitList(posts)
         }
 
         /**
