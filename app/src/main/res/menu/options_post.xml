@@ -1,27 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
-        android:id="@+id/save_to_bookmarks"
+        android:id="@+id/menu_post_save"
         android:title="@string/menu_post_save_to_bookmarks" />
 
     <item
-        android:id="@+id/pin_post"
+        android:id="@+id/menu_post_edit"
+        android:title="@string/menu_post_edit" />
+
+    <item
+        android:id="@+id/menu_post_pin"
         android:title="@string/menu_post_pin" />
 
     <item
-        android:id="@+id/disable_comments"
+        android:id="@+id/menu_post_disable_comments"
         android:title="@string/menu_post_disable_comments" />
 
     <item
-        android:id="@+id/copy_link"
+        android:id="@+id/menu_post_copy_link"
         android:title="@string/menu_post_copy_link" />
 
     <item
-        android:id="@+id/archive_post"
+        android:id="@+id/menu_post_archive"
         android:title="@string/menu_post_archive_post" />
 
     <!-- Именно этот ID используется в обработчике на втором скриншоте -->
     <item
-        android:id="@+id/remove"
+        android:id="@+id/menu_post_remove"
         android:title="@string/menu_post_remove" />
 </menu>

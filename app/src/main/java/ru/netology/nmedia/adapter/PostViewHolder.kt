@@ -26,9 +26,7 @@ import ru.netology.nmedia.databinding.CardPostBinding
 
 class PostViewHolder(
     private val binding: CardPostBinding,
-    private val onLikeListener: OnLikeListener,
-    private val onShareListener: OnShareListener,
-    private val onRemoveListener: OnRemoveListener,
+    private val OnInteractionListener: OnInteractionListener
 
     //передадим разметку binding родительскому (базовому) классу
 ) : RecyclerView.ViewHolder(binding.root) {
@@ -51,11 +49,11 @@ class PostViewHolder(
                 }
             )
             iconLike.setOnClickListener {
-                onLikeListener(post)
+                OnInteractionListener.like(post)
             }
 
             iconShare.setOnClickListener {
-                onShareListener(post)
+                OnInteractionListener.share(post)
             }
             menu.setOnClickListener {
                 /*
@@ -69,8 +67,14 @@ class PostViewHolder(
                     setOnMenuItemClickListener { item ->
                         //Обработчик клика
                         when(item.itemId) { //проверяем, какой именно пункт нажали.
-                            R.id.remove -> {
-                                onRemoveListener(post) //если нажали "Удалить", вызывается onRemoveListener(post)
+
+                            R.id.menu_post_edit -> {
+                                OnInteractionListener.edit(post)
+                                true
+                            }
+
+                            R.id.menu_post_remove -> {
+                                OnInteractionListener.remove(post) //если нажали "Удалить", вызывается onRemoveListener(post)
                                 true
                             }
                             else -> false

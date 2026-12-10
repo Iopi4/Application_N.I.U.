@@ -13,6 +13,9 @@
     <string name="menu_post_copy_link">Скопировать ссылку</string>
     <string name="menu_post_archive_post">Архивировать запись</string>
     <string name="menu_post_remove">Удалить</string>
+    <string name="post_text">Текст поста</string>
+    <string name="error_empty_content">Нельзя сохранить пустой пост!</string>
+    <string name="menu_post_edit">Редактировать</string>
 
 
 </resources>

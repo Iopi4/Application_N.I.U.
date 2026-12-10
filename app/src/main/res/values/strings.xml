@@ -12,6 +12,9 @@
     <string name="menu_post_copy_link">Copy link</string>
     <string name="menu_post_archive_post">Archive post</string>
     <string name="menu_post_remove">Remove</string>
+    <string name="post_text">Post text</string>
+    <string name="error_empty_content">You cannot save an empty post!</string>
+    <string name="menu_post_edit">Edit</string>
 
 
 </resources>

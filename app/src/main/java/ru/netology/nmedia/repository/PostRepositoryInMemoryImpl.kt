@@ -2,6 +2,7 @@ package ru.netology.nmedia.repository
 
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import org.w3c.dom.Text
 import ru.netoligy.nmedia.dto.Post
 
 
@@ -12,6 +13,8 @@ class PostRepositoryInMemoryImpl :
      * 2. Нужно реализовать поведение функции Like
      *    Уведомлять подписчиков об изменении
      */
+
+    private var nextId: Long = 0
 
     //1. Подписываемся на Post. Создаем изменяемый объект нашего класса Post
     private var posts = listOf(
@@ -98,6 +101,7 @@ class PostRepositoryInMemoryImpl :
     ).reversed()
 
 
+
     //Создадим объект реализующий LiveData, т.е. подпишемся на изменения в Post
     private val data = MutableLiveData(posts) // Изменяемая "коробка" с данными. метод
 
@@ -131,9 +135,25 @@ class PostRepositoryInMemoryImpl :
         println("shares + 1")
 
     }
-
+    //Метод удаления поста
     override fun removeById(id: Long) {
         posts = posts.filter { it.id != id }
+        data.value = posts
+    }
+    //Метод сохранения поста
+    override fun save(post: Post) {
+       if (post.id == 0L){
+           posts =listOf(post.copy(id = nextId++, author = "Me", published = "Today")
+           ) + posts
+           data.value = posts
+           return
+       }
+
+        posts = posts.map {
+            if (it.id != post.id) it else it.copy(content = post.content)
+            //Если id поста который нам попался не равен id поста, который мы редактируем, то
+            //оставляем без изменений, либо заменяем содержимое content
+        }
         data.value = posts
     }
 
