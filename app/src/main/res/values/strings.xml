@@ -6,6 +6,12 @@
     <string name="description_like">Like</string>
     <string name="description_share">Share</string>
     <string name="description_view">View</string>
+    <string name="menu_post_save_to_bookmarks">Save to bookmarks</string>
+    <string name="menu_post_pin">Pin</string>
+    <string name="menu_post_disable_comments">Disable comments</string>
+    <string name="menu_post_copy_link">Copy link</string>
+    <string name="menu_post_archive_post">Archive post</string>
+    <string name="menu_post_remove">Remove</string>
 
 
 </resources>

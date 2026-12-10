@@ -14,6 +14,7 @@ import ru.netology.nmedia.databinding.CardPostBinding
  */
 typealias OnLikeListener = (post: Post) -> Unit     //тип для callback'a
 typealias OnShareListener = (post: Post) -> Unit    //тип для callback'a
+typealias OnRemoveListener = (post: Post) -> Unit   //тип для callback'a
 
 /**
  * Класс PostAdapter является наследником класса [RecyclerView] (generic класс), у которого параметр типизации, который
@@ -24,7 +25,8 @@ typealias OnShareListener = (post: Post) -> Unit    //тип для callback'a
 
 class PostAdapter(
     private val onLikeListener: OnLikeListener,
-    private val onShareListener: OnShareListener
+    private val onShareListener: OnShareListener,
+    private val onRemoveListener: OnRemoveListener,
     //наследуемся от [ListAdapter] передаем ему два параметра
     // - <T> — тип элементов списка, с которыми будет работать этот адаптер.
     // - <VH> — класс, расширяющий ViewHolder, который будет использоваться адаптером.
@@ -38,7 +40,7 @@ class PostAdapter(
         val binding = CardPostBinding.inflate(LayoutInflater.from(parent.context), parent, false)
         //созданную разметку мы помещаем в конструктор класса
         return PostViewHolder(
-            binding, onLikeListener, onShareListener
+            binding, onLikeListener, onShareListener, onRemoveListener
         )
     }
 

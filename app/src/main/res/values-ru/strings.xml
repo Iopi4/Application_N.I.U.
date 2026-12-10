@@ -7,6 +7,12 @@
     <string name="description_like">Нравится</string>
     <string name="description_share">Поделится</string>
     <string name="description_view">Просмотры</string>
+    <string name="menu_post_save_to_bookmarks">Сохранить в закладках</string>
+    <string name="menu_post_pin">Закрепить</string>
+    <string name="menu_post_disable_comments">Выключить комментирование</string>
+    <string name="menu_post_copy_link">Скопировать ссылку</string>
+    <string name="menu_post_archive_post">Архивировать запись</string>
+    <string name="menu_post_remove">Удалить</string>
 
 
 </resources>

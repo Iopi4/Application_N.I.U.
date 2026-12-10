@@ -1,5 +1,6 @@
 package ru.netology.nmedia.adapter
 
+import androidx.appcompat.widget.PopupMenu
 import androidx.recyclerview.widget.RecyclerView
 import ru.netoligy.nmedia.dto.Post
 import ru.netology.nmedia.Components.formatCount
@@ -27,6 +28,7 @@ class PostViewHolder(
     private val binding: CardPostBinding,
     private val onLikeListener: OnLikeListener,
     private val onShareListener: OnShareListener,
+    private val onRemoveListener: OnRemoveListener,
 
     //передадим разметку binding родительскому (базовому) классу
 ) : RecyclerView.ViewHolder(binding.root) {
@@ -54,6 +56,28 @@ class PostViewHolder(
 
             iconShare.setOnClickListener {
                 onShareListener(post)
+            }
+            menu.setOnClickListener {
+                /*
+                 * Конструктор PopupMenu для создания нового всплывающего меню, привязанного к определённому элементу (view).
+                 * Параметры:
+                 * context — контекст, в котором работает всплывающее меню; через него осуществляется доступ к текущей теме, ресурсам и т. д.
+                 * anchor — элемент (view), к которому привязывается всплывающее меню. Меню появится под этим элементом, если там достаточно места, в противном случае — над ним.
+                 */
+                PopupMenu(it.context, it).apply { //создается всплывающее окно. it здесь — это кнопка
+                    inflate(R.menu.options_post) //Подгружаются пункты меню из созданного XML-файла ресурсов в папке menu.
+                    setOnMenuItemClickListener { item ->
+                        //Обработчик клика
+                        when(item.itemId) { //проверяем, какой именно пункт нажали.
+                            R.id.remove -> {
+                                onRemoveListener(post) //если нажали "Удалить", вызывается onRemoveListener(post)
+                                true
+                            }
+                            else -> false
+                        }
+                    }
+
+                }.show() //Показать меню на экране
             }
         }
     }

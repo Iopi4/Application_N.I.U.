@@ -11,6 +11,9 @@ interface PostRepository {
     fun likedById(id: Long)
 
     fun shareById(id: Long)
+
+    fun removeById(id: Long) //Метод удаления выбранного поста
+
     /**
      * PostRepository нужен, чтобы изменять данные можно было только через методы этого репозитория, например like()
      */

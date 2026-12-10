@@ -5,7 +5,7 @@ import androidx.lifecycle.MutableLiveData
 import ru.netoligy.nmedia.dto.Post
 
 
-class PostRepositoryInMemory :
+class PostRepositoryInMemoryImpl :
     PostRepository { //Натянули интерфейс PostRepository на класс PostRepositoryInMemory
     /**
      * 1. Нужно вернуть подписку на Post
@@ -95,7 +95,7 @@ class PostRepositoryInMemory :
             shares = 999,
             views = 100_000,
         ),
-    )
+    ).reversed()
 
 
     //Создадим объект реализующий LiveData, т.е. подпишемся на изменения в Post
@@ -103,6 +103,14 @@ class PostRepositoryInMemory :
 
     override fun getAll(): LiveData<List<Post>> =
         data // Отдаем наружу данные из коробки "только для чтения"
+
+    /**
+     * Разбор выражения it.id != id
+     * it — это очередной объект Post из списка posts (обезличенный объект поста).
+     * it.id — свойство id текущего поста (тип Long).
+     * Если ID текущего поста не совпадает с переданным id — вернуть пост без изменений (it).
+     * Иначе (если совпадает) — вернуть изменённую копию поста (it.copy(...)), где мы вносим изменения.
+     */
 
     //2. Реализуем поведение функции Like
     override fun likedById(id: Long) {
@@ -124,13 +132,18 @@ class PostRepositoryInMemory :
 
     }
 
+    override fun removeById(id: Long) {
+        posts = posts.filter { it.id != id }
+        data.value = posts
+    }
+
     /**
      * Как работает логика с LiveData (по шагам)
      * Внутри репозитория создан MutableLiveData(post)
      * Когда объект из экрана вызывает функцию repository.get(), она получает ссылку на этот объект
      * т.е. подписывается на изменения.
      *
-     * Когда вызываем like(), срабатывает post = post.copy(...) — создается новый объект Post
+     * Когда вызываем like() или любой другой метож, срабатывает post = post.map{...} — создается новый объект Post
      * data.value = post — в LiveData кладется новая ссылка. В этот момент LiveData автоматически уведомляет всех своих подписчиков, и они перерисовывают экран.
      */
 

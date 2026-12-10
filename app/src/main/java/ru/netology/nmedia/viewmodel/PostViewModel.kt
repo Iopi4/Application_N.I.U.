@@ -2,12 +2,12 @@ package ru.netology.nmedia.viewmodel
 
 import androidx.lifecycle.ViewModel
 import ru.netology.nmedia.repository.PostRepository
-import ru.netology.nmedia.repository.PostRepositoryInMemory
+import ru.netology.nmedia.repository.PostRepositoryInMemoryImpl
 
 class PostViewModel : ViewModel() {
 
     private val repository: PostRepository =
-        PostRepositoryInMemory() //Наследуемся от PostRepository, Реализуем через PostRepositoryInMemory
+        PostRepositoryInMemoryImpl() //Наследуемся от PostRepository, Реализуем через PostRepositoryInMemory
     //private нужен, что бы только через ViewModel можно было взаимодействовать с методами get() и like()
 
     val data =
@@ -20,4 +20,9 @@ class PostViewModel : ViewModel() {
     fun shareById(id: Long) { //вызываем метод share через репозиторий
         repository.shareById(id)
     }
+
+    fun removeById(id: Long) { //вызываем метод remove через репозиторий
+        repository.removeById(id)
+    }
+
 }

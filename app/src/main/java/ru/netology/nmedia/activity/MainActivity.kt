@@ -39,10 +39,11 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        //Создадим адаптер
+        //Создадим адаптеры
         val adapter = PostAdapter(
             onLikeListener = { viewModel.likeById(it.id) },
-            onShareListener = { viewModel.shareById(it.id) }
+            onShareListener = { viewModel.shareById(it.id) },
+            onRemoveListener = {viewModel.removeById(it.id)}
         )
         //далее ссылаемся на разметку поста в виде списка List, который в свойю очередь ссылается на разметку card-post и передаем ему созданный нами adapter
         binding.List.adapter = adapter
