@@ -103,7 +103,7 @@ class PostRepositoryInMemoryImpl :
 
 
     //Создадим объект реализующий LiveData, т.е. подпишемся на изменения в Post
-    private val data = MutableLiveData(posts) // Изменяемая "коробка" с данными. метод
+    private val data = MutableLiveData(posts) // Изменяемая "коробка" с данными.
 
     override fun getAll(): LiveData<List<Post>> =
         data // Отдаем наружу данные из коробки "только для чтения"
@@ -137,10 +137,10 @@ class PostRepositoryInMemoryImpl :
     }
     //Метод удаления поста
     override fun removeById(id: Long) {
-        posts = posts.filter { it.id != id }
+        posts = posts.filter { it.id != id } //условие: «оставить пост, если его id не равен переданному id».
         data.value = posts
     }
-    //Метод сохранения поста
+    //Метод сохранения нового поста
     override fun save(post: Post) {
        if (post.id == 0L){
            posts =listOf(post.copy(id = ++nextId, author = "Me", published = "Today")
