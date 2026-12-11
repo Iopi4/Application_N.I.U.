@@ -1,11 +1,13 @@
 package ru.netology.nmedia.activity
 
 import android.os.Bundle
+import android.view.View
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.RecyclerView
 import ru.netoligy.nmedia.dto.Post
@@ -28,17 +30,24 @@ class MainActivity : AppCompatActivity() {
 
         enableEdgeToEdge() //Что бы вся поверхность экрана использовалась в приложении
 
+        // Принудительно включаем adjustResize для современных Android (API 30+)
+        WindowCompat.setDecorFitsSystemWindows(window, false)
+
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
         val padding = resources.getDimensionPixelSize(R.dimen.common_spacing)
+
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+
+            //Добавлено, что бы разметка экрана учитывала размер всплывающей клавиатуры.
+            val ime = insets.getInsets(WindowInsetsCompat.Type.ime()) //Получаем размер клавиатуры
             v.setPadding(
                 systemBars.left + padding,
                 systemBars.top + padding,
                 systemBars.right + padding,
-                systemBars.bottom + padding
+                maxOf(systemBars.bottom, ime.bottom) + padding //Выбираем нижний отступ
             )
             insets
         }
@@ -89,12 +98,19 @@ class MainActivity : AppCompatActivity() {
         viewModel.edited.observe(this) { post ->
             //Проверяем, что если id поста не равен 0,значит мы редактируем содержимое поста.
             if (post.id != 0L){
-                //нужно установить новый текст поста в содержимое выбранного поста
+                // Мы начали редактирование
+                binding.groupEditPanel.visibility = View.VISIBLE
+                // Вставляем текст, который был в посте, в поле edit_text
+                binding.editText.text = post.content
+                //Устанавливаем текущий текст в поле ввода для редактирования
                 binding.content.setText(post.content)
-                AndroidUtils.showKeyboard(binding.content) //закрываем клавиатуру после редактирования поста
+
+                AndroidUtils.showKeyboard(binding.content) //показываем клавиатуру
+            } else {
+                // Редактирование отменено или завершено
+                binding.groupEditPanel.visibility = View.GONE
             }
         }
-
 
         binding.save.setOnClickListener { //вызываем слушатель нажатий на кнопку save
            //получаем текст который ввели в поле
@@ -107,11 +123,21 @@ class MainActivity : AppCompatActivity() {
                 ).show()
                 return@setOnClickListener
             }
+
             viewModel.save(text)
 
             AndroidUtils.hideKeyboard(it) //закрываем клавиатуру после отправки поста
             binding.content.setText("") //Сбрасываем поле ввода
             binding.content.clearFocus() //Убираем мигающий курсор
         }
+
+        binding.editClose.setOnClickListener {
+            /// Вызываем метод cancelEdit из PostViewModel, который сбросит edited до empty
+            viewModel.cancelEdit()
+            AndroidUtils.hideKeyboard(it) //закрываем клавиатуру после отправки поста
+            binding.content.setText("") //Сбрасываем поле ввода
+            binding.content.clearFocus() //Убираем мигающий курсор
+        }
+
     }
 }

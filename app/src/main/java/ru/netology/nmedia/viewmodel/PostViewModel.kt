@@ -21,8 +21,8 @@ private val empty = Post(
 class PostViewModel : ViewModel() {
 
     private val repository: PostRepository =
-        PostRepositoryInMemoryImpl() //Наследуемся от PostRepository, Реализуем через PostRepositoryInMemory
-    //private нужен, что бы только через ViewModel можно было взаимодействовать с методами get() и like()
+        PostRepositoryInMemoryImpl() //Наследуемся от PostRepository, Реализуем через PostRepositoryInMemoryImpl
+    //private нужен, что бы только через ViewModel можно было взаимодействовать с методами
 
     val edited = MutableLiveData(empty)
 
@@ -47,10 +47,15 @@ class PostViewModel : ViewModel() {
                 repository.save(it.copy(content = content))
             }
         }
-        edited.value = empty
+        edited.value = empty // Сбрасываем поле ввода после сохранения
     }
 
-    fun edit (post: Post){
+    fun edit(post: Post) {
         edited.value = post
     }
+
+    fun cancelEdit(){
+        edited.value = empty  // Сбрасываем поле ввода после сохранения
+    }
+
 }

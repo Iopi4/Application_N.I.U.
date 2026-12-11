@@ -143,7 +143,7 @@ class PostRepositoryInMemoryImpl :
     //Метод сохранения поста
     override fun save(post: Post) {
        if (post.id == 0L){
-           posts =listOf(post.copy(id = nextId++, author = "Me", published = "Today")
+           posts =listOf(post.copy(id = ++nextId, author = "Me", published = "Today")
            ) + posts
            data.value = posts
            return
@@ -154,7 +154,7 @@ class PostRepositoryInMemoryImpl :
             //Если id поста который нам попался не равен id поста, который мы редактируем, то
             //оставляем без изменений, либо заменяем содержимое content
         }
-        data.value = posts
+        data.value = posts // Обязательно уведомляем LiveData
     }
 
     /**
