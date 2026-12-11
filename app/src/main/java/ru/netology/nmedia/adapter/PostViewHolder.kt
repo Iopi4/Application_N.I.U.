@@ -1,5 +1,6 @@
 package ru.netology.nmedia.adapter
 
+import android.R.attr.author
 import androidx.appcompat.widget.PopupMenu
 import androidx.recyclerview.widget.RecyclerView
 import ru.netoligy.nmedia.dto.Post
