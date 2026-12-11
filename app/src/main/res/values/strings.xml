@@ -15,6 +15,7 @@
     <string name="post_text">Post text</string>
     <string name="error_empty_content">You cannot save an empty post!</string>
     <string name="menu_post_edit">Edit</string>
+    <string name="edit_message">Edit Message</string>
 
 
 </resources>

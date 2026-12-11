@@ -7,46 +7,47 @@
     android:layout_height="wrap_content"
     android:padding="@dimen/common_spacing">
 
+    <!-- ЗАГОЛОВОК -->
     <!-- Автар -->
     <ImageView
-        android:id="@+id/avatar"
+        android:id="@+id/edit_icon"
         android:layout_width="@dimen/size_icon"
         android:layout_height="@dimen/size_icon"
         android:contentDescription="@string/description_post_author_avatar"
         android:paddingBottom="@dimen/common_spacing"
         android:src="@drawable/netology"
-        app:layout_constraintBottom_toTopOf="@+id/barrier_header"
+        app:layout_constraintBottom_toTopOf="@+id/barrier_edit_message"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
     <!-- Пост автора -->
     <TextView
-        android:id="@+id/author"
+        android:id="@+id/edit_message"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="8dp"
         android:singleLine="true"
-        app:layout_constraintBottom_toTopOf="@+id/published"
-        app:layout_constraintEnd_toStartOf="@+id/menu"
-        app:layout_constraintStart_toEndOf="@+id/avatar"
-        app:layout_constraintTop_toTopOf="@+id/avatar"
+        app:layout_constraintBottom_toTopOf="@+id/edit_text"
+        app:layout_constraintEnd_toStartOf="@+id/edit_close"
+        app:layout_constraintStart_toEndOf="@+id/edit_icon"
+        app:layout_constraintTop_toTopOf="@+id/edit_icon"
         app:layout_constraintVertical_chainStyle="packed"
         tools:text="@sample/posts.json/data/author" />
 
     <!-- Дата публикации -->
     <TextView
-        android:id="@+id/published"
+        android:id="@+id/edit_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
-        app:layout_constraintBottom_toBottomOf="@+id/avatar"
-        app:layout_constraintStart_toEndOf="@+id/avatar"
-        app:layout_constraintTop_toBottomOf="@+id/author"
+        app:layout_constraintBottom_toBottomOf="@+id/edit_icon"
+        app:layout_constraintStart_toEndOf="@+id/edit_icon"
+        app:layout_constraintTop_toBottomOf="@+id/edit_message"
         tools:text="@sample/posts.json/data/published" />
 
     <!-- Кнопка меню -->
     <ImageButton
-        android:id="@+id/menu"
+        android:id="@+id/edit_close"
         android:layout_width="@dimen/size_icon"
         android:layout_height="@dimen/size_icon"
         android:background="@android:color/transparent"
@@ -57,18 +58,20 @@
 
     <!-- Пост автора -->
     <androidx.constraintlayout.widget.Barrier
-        android:id="@+id/barrier_header"
+        android:id="@+id/barrier_edit_message"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:barrierDirection="bottom"
-        app:constraint_referenced_ids="avatar,published,menu" />
+        app:constraint_referenced_ids="edit_icon,edit_text,edit_close" />
+
+
     <!-- Содержание поста -->
     <TextView
         android:id="@+id/content"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        app:layout_constraintTop_toBottomOf="@+id/barrier_header"
+        app:layout_constraintTop_toBottomOf="@+id/barrier_edit_message"
         tools:text="@sample/posts.json/data/content" />
 
     <!-- Иконка "Сердце" (Лайк) -->

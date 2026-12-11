@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@android:color/white">
+
+    <!-- Иконка карандаш -->
+    <ImageView
+        android:id="@+id/edit_icon"
+        android:layout_width="@dimen/size_icon"
+        android:layout_height="@dimen/size_icon"
+        android:contentDescription="@string/menu_post_edit"
+        android:paddingBottom="@dimen/common_spacing"
+        android:src="@drawable/ic_edit_pencil_48"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Заголовок редактора -->
+    <TextView
+        android:id="@+id/edit_message"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="8dp"
+        android:singleLine="true"
+        android:text="@string/edit_message"
+        android:textStyle="bold"
+        android:textColor="@color/light_blue"
+        app:layout_constraintBottom_toTopOf="@+id/edit_text"
+        app:layout_constraintEnd_toStartOf="@+id/edit_close"
+        app:layout_constraintStart_toEndOf="@+id/edit_icon"
+        app:layout_constraintTop_toTopOf="@+id/edit_icon"
+        app:layout_constraintVertical_chainStyle="packed"
+        />
+    <!-- выбранный текст -->
+    <TextView
+        android:id="@+id/edit_text"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="8dp"
+        android:singleLine="true"
+        app:layout_constraintBottom_toBottomOf="@+id/edit_icon"
+        app:layout_constraintStart_toEndOf="@+id/edit_icon"
+        app:layout_constraintTop_toBottomOf="@+id/edit_message"
+        app:layout_constraintEnd_toStartOf="@+id/edit_close"
+        tools:text="Text" />
+    <!-- кнопка закрыть -->
+    <ImageButton
+        android:id="@+id/edit_close"
+        android:layout_width="@dimen/size_icon"
+        android:layout_height="@dimen/size_icon"
+        android:background="@android:color/transparent"
+        android:contentDescription="@string/edit_message"
+        android:src="@drawable/ic_close_48"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+    <!-- Барьер, отделяющий блок редактирования от поля ввода -->
+    <androidx.constraintlayout.widget.Barrier
+        android:id="@+id/barrier_edit_message"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:barrierDirection="top"
+        app:constraint_referenced_ids="edit_icon,edit_message, edit_close" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
