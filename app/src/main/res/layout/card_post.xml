@@ -71,14 +71,16 @@
         app:layout_constraintTop_toBottomOf="@+id/barrier_header"
         tools:text="@sample/posts.json/data/content" />
 
-    <!-- Иконка "Сердце" (Лайк) -->
-    <ImageView
+    <!-- Иконка "Сердце" (Лайк)
+        android:checkable="true" это фиксация кнопки после нажатия -->
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/icon_like"
-        android:layout_width="20dp"
-        android:layout_height="20dp"
-        android:layout_marginTop="16dp"
+        style="@style/Widget.AppTheme.IconButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:checkable="true"
         android:contentDescription="@string/description_like"
-        android:src="@drawable/ic_like_border"
+        app:icon="@drawable/ic_like_state"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/content" />
 
@@ -94,13 +96,13 @@
         tools:text="100000000" />
 
     <!-- 3. Иконка "Поделиться" (Репост) -->
-    <ImageView
+    <com.google.android.material.checkbox.MaterialCheckBox
         android:id="@+id/icon_share"
-        android:layout_width="20dp"
-        android:layout_height="20dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:contentDescription="@string/description_share"
-        android:src="@drawable/ic_share"
+        android:button="@drawable/ic_share"
         app:layout_constraintBottom_toBottomOf="@+id/icon_like"
         app:layout_constraintStart_toEndOf="@+id/count_like"
         app:layout_constraintTop_toTopOf="@+id/icon_like" />
@@ -117,12 +119,12 @@
         tools:text="5000" />
 
     <!-- 5. Иконка "Глаз" (Просмотры) -->
-    <ImageView
+    <com.google.android.material.checkbox.MaterialCheckBox
         android:id="@+id/icon_view"
-        android:layout_width="20dp"
-        android:layout_height="20dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:button="@drawable/ic_view"
         android:contentDescription="@string/description_view"
-        android:src="@drawable/ic_view"
         app:layout_constraintBottom_toBottomOf="@+id/icon_like"
         app:layout_constraintEnd_toStartOf="@+id/count_view"
         app:layout_constraintTop_toTopOf="@+id/icon_like" />

@@ -42,13 +42,9 @@ class PostViewHolder(
             countShare.text = formatCount(post.shares)
             countView.text = formatCount(post.views)
 
-            iconLike.setImageResource(
-                if (post.likedByMe) {
-                    R.drawable.ic_like_full
-                } else {
-                    R.drawable.ic_like_border
-                }
-            )
+            //У кнопки iconLike вызовем метод isChecked, и будем присваивать ему значение из метода likedByMe
+            iconLike.isChecked = post.likedByMe
+
             iconLike.setOnClickListener {
                 OnInteractionListener.like(post)
             }

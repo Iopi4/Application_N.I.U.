@@ -2,4 +2,8 @@
 <resources>
     <dimen name="size_icon">48dp</dimen>
     <dimen name="common_spacing">10dp</dimen>
+    <dimen name="icon_button_min_size">48dp</dimen>
+    <dimen name="icon_button_middle_size">36dp</dimen>
+    <dimen name="icon_button_max_size">48dp</dimen>
+
 </resources>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!--состояние нажатое-->
+    <item android:drawable="@drawable/ic_like_full" android:state_checked="true" />
+    <!--остальные состояния-->
+    <item android:drawable="@drawable/ic_like_border" />
+
+</selector>
