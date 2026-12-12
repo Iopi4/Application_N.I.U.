@@ -15,113 +15,19 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/List"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="match_parent"
         app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-        app:layout_constraintBottom_toTopOf="@id/toolsTop"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="1.0"
-        tools:layout_editor_absoluteX="26dp"
         tools:listitem="@layout/card_post" />
 
-    <!-- КОММЕНТАРИЙ!
-    Не смог применить корректно метод <group>. элементы редактирования наслаивались на список постов-->
-
-    <!-- Создал отдельный макет edit_panel. Для использования готового макета можно воспользоваться методом include и переопределим его свойства -->
-    <ImageView
-        android:id="@+id/edit_icon"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:contentDescription="@string/menu_post_edit"
-        android:padding="5dp"
-        android:src="@drawable/ic_edit_pencil_48"
-        android:background="@color/white"
-        app:layout_constraintBottom_toTopOf="@id/toolsTop"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <!-- Заголовок редактора -->
-    <TextView
-        android:id="@+id/edit_message"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:background="@color/white"
-        android:text="@string/edit_post"
-        android:textColor="@color/light_blue"
-        android:textStyle="bold"
-        app:layout_constraintEnd_toStartOf="@+id/edit_close"
-        app:layout_constraintStart_toEndOf="@+id/edit_icon"
-        app:layout_constraintTop_toTopOf="@+id/edit_icon"
-        app:layout_constraintBottom_toTopOf="@id/edit_text" />
-    <!-- выбранный текст -->
-    <TextView
-        android:id="@+id/edit_text"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:background="@color/white"
-        android:singleLine="true"
-        app:layout_constraintBottom_toBottomOf="@+id/edit_icon"
-        app:layout_constraintEnd_toStartOf="@+id/edit_close"
-        app:layout_constraintStart_toEndOf="@+id/edit_icon"
-        app:layout_constraintTop_toBottomOf="@+id/edit_message"
-        tools:text="Text" />
-    <!-- кнопка закрыть -->
-    <ImageButton
-        android:id="@+id/edit_close"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:padding="5dp"
-        android:background="@color/white"
-        android:contentDescription="@string/edit_post"
-        android:src="@drawable/ic_close_48"
-        app:layout_constraintBottom_toTopOf="@id/toolsTop"
-        app:layout_constraintEnd_toEndOf="parent" />
-
-    <!-- Барьер, отделяющий блок редактирования от поля ввода -->
-    <androidx.constraintlayout.widget.Barrier
-        android:id="@+id/barrier_edit_message"
+    <!-- Кнопка "ОК", привязанная к BottomAppBar -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/add"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        app:barrierDirection="top"
-        app:constraint_referenced_ids="edit_icon,edit_message, edit_close" />
-
-    <androidx.constraintlayout.widget.Group
-        android:id="@+id/group_edit_panel"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:visibility="visible"
-        app:constraint_referenced_ids="edit_icon,edit_message,edit_text, edit_close" />
-
-    <!-- Создадим барьер "barrierDirection" по верхней границе для  content, save-->
-    <androidx.constraintlayout.widget.Barrier
-        android:id="@+id/toolsTop"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:barrierDirection="top"
-        app:constraint_referenced_ids="content, save" />
-    <!-- поле ввода -->
-    <EditText
-        android:id="@+id/content"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:background="@android:color/transparent"
-        android:hint="@string/post_text"
-        android:importantForAutofill="no"
-        android:inputType="textMultiLine"
-        android:padding="@dimen/common_spacing"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/save"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/toolsTop" />
-    <!-- Кнопка сохранить -->
-    <ImageButton
-        android:id="@+id/save"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:background="@android:color/transparent"
-        android:contentDescription="@string/description_post_menu"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/content"
+        app:layout_anchor="@id/bottomAppBar"
+        app:layout_anchorGravity="center"
         app:srcCompat="@drawable/ic_post_add_48"
-        />
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

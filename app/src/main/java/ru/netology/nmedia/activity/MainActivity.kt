@@ -1,9 +1,11 @@
 package ru.netology.nmedia.activity
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.launch
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -12,7 +14,6 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.RecyclerView
 import ru.netoligy.nmedia.dto.Post
 import ru.netology.nmedia.R
-import ru.netology.nmedia.Util.AndroidUtils
 import ru.netology.nmedia.adapter.OnInteractionListener
 import ru.netology.nmedia.adapter.PostAdapter
 import ru.netology.nmedia.adapter.PostViewHolder
@@ -57,9 +58,20 @@ class MainActivity : AppCompatActivity() {
             override fun like(post: Post) {
                 viewModel.likeById(post.id)
             }
-
+            //3.1 Переопределим метод для возможности отправки текста поста в другое приложение
             override fun share(post: Post) {
                 viewModel.shareById(post.id)
+                //1. Создаётся intent на отправку текста (копируем текст поста)
+                val intent = Intent().apply { //apply - одновременное обращение к свойствам объекта вместе с его созданием
+                    action = Intent.ACTION_SEND
+                    putExtra(Intent.EXTRA_TEXT, post.content)
+                    //Intent.EXTRA_TEXT - это специальная константа по которой любое приложение получит данные из интента
+                    type = "text/plain"
+                }
+                //2. Создаётся intent на показ Chooser'а (меню выбора)
+                val shareIntent = Intent.createChooser(intent, getString(R.string.chooser_share_post))
+                //3. startActivity приводит к запуску компонента Activity через выбор
+                startActivity(shareIntent)
             }
 
             override fun edit(post: Post) {
@@ -90,10 +102,30 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
+
+        /**
+         * Здесь мы создаём Explicit Intent, указывая, объект какого класса его должен
+         * обрабатывать. И мы не только запускаем Activity, мы ещё запускаем его
+         * с требованием вернуть нам назад результат (то есть тот текст, который введёт
+         * пользователь)
+         */
+        //3.1 Зарегистрируем функцию, которая будет вызвана при завершении NewPostActivity
+        //1. аргумент NewPostResultContract - это контракт, который мы регистрируем
+        //2. аргумент result - это обработчик результата (текста), которые из NewPostActivity нам вернуться
+        val postContract = registerForActivityResult(NewPostResultContract) { result ->
+            result ?:return@registerForActivityResult //проверка на null
+            viewModel.save(result) //вызываем метод сохранения
+        }
+
+        //3.1 Для UI мы задействуем специальный компонент, который называется FAB (Floating Action Button):
+        binding.add.setOnClickListener{
+            viewModel.cancelEdit() // <--- СБРАСЫВАЕМ РЕДАКТИРОВАНИЕ ПЕРЕД ОТКРЫТИЕМ
+            postContract.launch() //Вызов зарегистрированной функции, не принимающей аргументов. Передавать `Unit` не требуется.
+        }
+
         /**
          * Получается, что у нас разметки [RecyclerView] , внутри него мы написали адаптер [PostAdapter], а внутри адаптера у нас [PostViewHolder]
-         */
-
+        Код задания 2.4 CRUD
         //Что бы текст редактируемого поста показать, надо подписаться на LiveData поля редактирования из разметки
         viewModel.edited.observe(this) { post ->
             //Проверяем, что если id поста не равен 0,значит мы редактируем содержимое поста.
@@ -138,6 +170,19 @@ class MainActivity : AppCompatActivity() {
             binding.content.setText("") //Сбрасываем поле ввода
             binding.content.clearFocus() //Убираем мигающий курсор
         }
+         */
+
+
+        /*
+        Итоговый чек-лист:
+        В NewPostResultContract.parseResult заменить Intent.EXTRA_TEXT на NewPostActivity.KEY_POST_TEXT и добавить проверку resultCode == AppCompatActivity.RESULT_OK.
+
+        В MainActivity.binding.add.setOnClickListener добавить viewModel.cancelEdit() перед postContract.launch().
+
+        В PostRepositoryInMemoryImpl изменить стартовое значение nextId, чтобы новые посты не пересекались по ID со старыми.
+
+        Добавить app:layout_anchor (из вашего предыдущего вопроса)! Убедитесь, что корневой элемент вашей разметки для MainActivity — это CoordinatorLayout, иначе кнопка "Добавить" (binding.add) может просто не отображаться на экране или находиться за пределами видимости, и вы физически не сможете на нее нажать.
+         */
 
     }
 }

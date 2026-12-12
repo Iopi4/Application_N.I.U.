@@ -8,6 +8,7 @@
     <string name="description_share">Поделится</string>
     <string name="description_view">Просмотры</string>
     <string name="menu_post_save_to_bookmarks">Сохранить в закладках</string>
+    <string name="menu_post_save">Сохранить пост</string>
     <string name="menu_post_pin">Закрепить</string>
     <string name="menu_post_disable_comments">Выключить комментирование</string>
     <string name="menu_post_copy_link">Скопировать ссылку</string>
@@ -17,6 +18,7 @@
     <string name="error_empty_content">Нельзя сохранить пустой пост!</string>
     <string name="menu_post_edit">Редактировать</string>
     <string name="edit_post">Редактировать пост</string>
+    <string name="chooser_share_post">Выберите способ поделится публикацией</string>
 
 
 </resources>
