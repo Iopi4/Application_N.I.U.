@@ -38,9 +38,9 @@ class PostViewHolder(
             author.text = post.author
             published.text = post.published
             content.text = post.content
-            countLike.text = formatCount(post.likes)
-            countShare.text = formatCount(post.shares)
-            countView.text = formatCount(post.views)
+            iconLike.text = formatCount(post.likes)
+            iconShare.text = formatCount(post.shares)
+            iconView.text = formatCount(post.views)
 
             //У кнопки iconLike вызовем метод isChecked, и будем присваивать ему значение из метода likedByMe
             iconLike.isChecked = post.likedByMe

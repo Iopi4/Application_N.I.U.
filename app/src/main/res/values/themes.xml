@@ -4,15 +4,24 @@
         <!-- Customize your light theme here. -->
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
     </style>
-    <!-- Создадим отдельный ресурс для темы кнопки, с наследование от стандартной  Material3-->
-    <style name="Widget.AppTheme.LikeCheckBox" parent="Widget.Material3.CompoundButton.CheckBox" >
-        <item name="buttonTint">#ff0000</item>
+
+    <style name="Widget.AppTheme.IconButtonText" parent="Widget.Material3.Button.TextButton.Icon" >
+        <item name="iconTint">@color/like_checkbox_tint</item>
+        <item name="minWidth">@dimen/icon_button_max_size</item>
+        <item name="minHeight">@dimen/icon_button_max_size</item>
+        <item name="android:textColor">@color/black</item>
     </style>
 
     <style name="Widget.AppTheme.IconButton" parent="Widget.Material3.Button.IconButton" >
-    <item name="iconTint">@color/like_checkbox_tint</item>
-    <item name="minWidth">@dimen/icon_button_middle_size</item>
-    <item name="minHeight">@dimen/icon_button_middle_size</item>
+        <item name="iconTint">?attr/colorControlNormal</item>
+        <item name="minWidth">@dimen/icon_button_max_size</item>
+        <item name="minHeight">@dimen/icon_button_max_size</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.App.Button</item>
+    </style>
+
+    <style name="ShapeAppearance.App.Button" parent="">
+        <item name="cornerFamily">cut</item>
+        <item name="cornerSize">4dp</item>
     </style>
 
     <style name="Theme.Application_NIU" parent="Base.Theme.Application_NIU" />

@@ -45,13 +45,13 @@
         tools:text="@sample/posts.json/data/published" />
 
     <!-- Кнопка меню -->
-    <ImageButton
+    <com.google.android.material.button.MaterialButton
+        style="@style/Widget.AppTheme.IconButton"
         android:id="@+id/menu"
         android:layout_width="@dimen/size_icon"
         android:layout_height="@dimen/size_icon"
-        android:background="@android:color/transparent"
         android:contentDescription="@string/description_post_menu"
-        android:src="@drawable/ic_menu"
+        app:icon="@drawable/ic_menu"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
@@ -71,79 +71,48 @@
         app:layout_constraintTop_toBottomOf="@+id/barrier_header"
         tools:text="@sample/posts.json/data/content" />
 
-    <!-- Иконка "Сердце" (Лайк)
+    <!--Иконка "Сердце" (Лайк) + счётчик в тексте кнопки
         android:checkable="true" это фиксация кнопки после нажатия -->
     <com.google.android.material.button.MaterialButton
+        style="@style/Widget.AppTheme.IconButtonText"
         android:id="@+id/icon_like"
-        style="@style/Widget.AppTheme.IconButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:checkable="true"
         android:contentDescription="@string/description_like"
+        android:backgroundTint="@android:color/transparent"
         app:icon="@drawable/ic_like_state"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/content" />
+        app:layout_constraintTop_toBottomOf="@+id/content"
+        tools:text="1000"/>
 
     <!-- 2. Текст количества лайков -->
-    <TextView
-        android:id="@+id/count_like"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="4dp"
-        app:layout_constraintBottom_toBottomOf="@+id/icon_like"
-        app:layout_constraintStart_toEndOf="@+id/icon_like"
-        app:layout_constraintTop_toTopOf="@+id/icon_like"
-        tools:text="100000000" />
 
-    <!-- 3. Иконка "Поделиться" (Репост) -->
-    <com.google.android.material.checkbox.MaterialCheckBox
+    <!-- 3. Иконка "Поделиться" (Репост) + Текст количества репостов-->
+    <com.google.android.material.button.MaterialButton
+        style="@style/Widget.AppTheme.IconButtonText"
         android:id="@+id/icon_share"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:contentDescription="@string/description_share"
-        android:button="@drawable/ic_share"
+        app:icon="@drawable/ic_share"
         app:layout_constraintBottom_toBottomOf="@+id/icon_like"
-        app:layout_constraintStart_toEndOf="@+id/count_like"
-        app:layout_constraintTop_toTopOf="@+id/icon_like" />
+        app:layout_constraintStart_toEndOf="@+id/icon_like"
+        app:layout_constraintTop_toTopOf="@+id/icon_like"
+        tools:text="1000"/>
 
-    <!-- 4. Текст количества репостов -->
-    <TextView
-        android:id="@+id/count_share"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="4dp"
-        app:layout_constraintBottom_toBottomOf="@+id/icon_share"
-        app:layout_constraintStart_toEndOf="@+id/icon_share"
-        app:layout_constraintTop_toTopOf="@+id/icon_share"
-        tools:text="5000" />
-
-    <!-- 5. Иконка "Глаз" (Просмотры) -->
-    <com.google.android.material.checkbox.MaterialCheckBox
+    <!-- 5. Иконка "Глаз" (Просмотры) + Текст количества просмотров-->
+    <com.google.android.material.button.MaterialButton
+        style="@style/Widget.AppTheme.IconButtonText"
         android:id="@+id/icon_view"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:button="@drawable/ic_view"
         android:contentDescription="@string/description_view"
+        app:icon="@drawable/ic_view"
         app:layout_constraintBottom_toBottomOf="@+id/icon_like"
-        app:layout_constraintEnd_toStartOf="@+id/count_view"
-        app:layout_constraintTop_toTopOf="@+id/icon_like" />
-
-    <!-- 6. Текст количества просмотров -->
-    <!--
-         ВАЖНО: Для решения проблемы с позиционированием (как указано в задании),
-         мы привязываем текст к правому краю родителя, а иконку — к тексту.
-         Это гарантирует, что блок просмотров всегда будет справа,
-         даже если число вырастет до 500 или 1K.
-    -->
-    <TextView
-        android:id="@+id/count_view"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="4dp"
-        android:layout_marginEnd="@dimen/common_spacing"
-        app:layout_constraintBottom_toBottomOf="@+id/icon_view"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/icon_view"
-        tools:text="5000000" />
+        app:layout_constraintTop_toTopOf="@+id/icon_like"
+        tools:text="5000"/>
+
 </androidx.constraintlayout.widget.ConstraintLayout>
