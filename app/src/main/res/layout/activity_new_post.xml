@@ -7,18 +7,103 @@
     android:layout_height="match_parent"
     tools:context=".activity.NewPostActivity">
 
-    <!-- Поле ввода текста. Занимает всё пространство -->
-    <EditText
-        android:id="@+id/edit"
+    <!-- Так как  CoordinatorLayout и ConstraintLayout две разные разметки, то обернул
+    все элементы для редактирования текста в ConstraintLayout для удобства позиционирования элементов-->
+    <!-- Оборнул edit_zone и edit в LinearLayout, чтобы они шли друг под другом -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@android:color/transparent"
-        android:gravity="start|top"
-        android:hint="@string/post_text"
-        android:inputType="textMultiLine"
-        android:padding="16dp"
-        android:autofillHints="name"
-        android:layout_marginBottom="?attr/actionBarSize" /> <!-- Отступ снизу, чтобы текст не уходил под панель -->
+        android:orientation="vertical"
+        android:layout_marginBottom="?attr/actionBarSize">
+
+        <!-- Зона отмены редактирования (сама по себе скроется через Group) -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/edit_zone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- Иконка редактора -->
+            <ImageView
+                android:id="@+id/edit_icon"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:contentDescription="@string/menu_post_edit"
+                android:padding="5dp"
+                android:src="@drawable/ic_edit_pencil_48"
+                android:background="@color/white"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+
+            <!-- Заголовок редактора -->
+            <TextView
+                android:id="@+id/edit_message"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:background="@color/white"
+                android:text="@string/edit_post"
+                android:textColor="@color/light_blue"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toStartOf="@+id/edit_close"
+                app:layout_constraintStart_toEndOf="@+id/edit_icon"
+                app:layout_constraintTop_toTopOf="@+id/edit_icon"
+                app:layout_constraintBottom_toTopOf="@id/edit_text" />
+
+            <!-- выбранный текст -->
+            <TextView
+                android:id="@+id/edit_text"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:background="@color/white"
+                android:singleLine="true"
+                app:layout_constraintBottom_toBottomOf="@+id/edit_icon"
+                app:layout_constraintEnd_toStartOf="@+id/edit_close"
+                app:layout_constraintStart_toEndOf="@+id/edit_icon"
+                app:layout_constraintTop_toBottomOf="@+id/edit_message"
+                tools:text="Text" />
+
+            <!-- кнопка закрыть -->
+            <ImageButton
+                android:id="@+id/edit_close"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:padding="5dp"
+                android:background="@color/white"
+                android:contentDescription="@string/edit_post"
+                android:src="@drawable/ic_close_48"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@+id/edit_text"
+                app:layout_constraintBottom_toBottomOf="parent"/>
+
+            <!-- Барьер, отделяющий блок редактирования от поля ввода -->
+            <androidx.constraintlayout.widget.Barrier
+                android:id="@+id/barrier_edit_message"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:barrierDirection="top"
+                app:constraint_referenced_ids="edit_icon,edit_message, edit_close" />
+
+            <!-- Группа для контроля видимости поля редактирования -->
+            <androidx.constraintlayout.widget.Group
+                android:id="@+id/group_edit_panel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="visible"
+                app:constraint_referenced_ids="edit_icon,edit_message,edit_text, edit_close" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Поле ввода текста. Оно будет автоматически смещаться вниз, если edit_zone видима, и вверх, если скрыта -->
+        <EditText
+            android:id="@+id/edit"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            android:gravity="start|top"
+            android:hint="@string/post_text"
+            android:inputType="textMultiLine"
+            android:padding="16dp"
+            android:autofillHints="name" />
+
+    </LinearLayout>
 
     <!-- Нижняя панель (фиолетовая полоса). Прижата к низу -->
     <com.google.android.material.bottomappbar.BottomAppBar
@@ -38,7 +123,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:contentDescription="@string/menu_post_save"
-        app:layout_anchor="@id/bottomAppBar"
+        app:layout_anchor="@+id/bottomAppBar"
+        app:layout_anchorGravity="bottom"
         app:srcCompat="@drawable/ic_ok" />
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
