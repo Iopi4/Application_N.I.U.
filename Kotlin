@@ -2,15 +2,18 @@
 1. Точка . (Dot)
 Точка используется для доступа к чему-либо внутри объекта. Это как переход по цепочке: «взять это, найти внутри него то, найти внутри того — третье».
 •	Доступ к свойствам и методам объекта:
+
 kotlin
 post.id          // Взять объект post и получить его свойство id
 binding.content.setText("") // Взять binding, внутри найти content, и вызвать у него метод setText
 viewModel.data.observe(...) // Взять viewModel, внутри найти data, вызвать observe
 •	Вызов статических методов/констант (в Java-стиле):
+
 kotlin
 Toast.makeText(...) // Вызвать метод makeText у класса Toast
 Context.INPUT_METHOD_SERVICE // Взять константу у класса Context
 •	Ссылка на ID ресурса:
+
 kotlin
 R.id.content     // В классе R найти раздел id, в нем найти content
 R.layout.activity_main // В классе R найти раздел layout, в нем найти activity_main

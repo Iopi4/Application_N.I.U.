@@ -5,6 +5,7 @@ import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -101,6 +102,12 @@ class MainActivity : AppCompatActivity() {
 
             override fun remove(post: Post) {
                 viewModel.removeById(post.id)
+            }
+
+            //Переопределение функции воспроизведения видео
+            override fun playVideo(post: Post) {
+                val intent = Intent (Intent.ACTION_VIEW, post.video.toUri())
+                startActivity(intent)
             }
         }
         )

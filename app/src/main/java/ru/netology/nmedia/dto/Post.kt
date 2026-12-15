@@ -9,4 +9,5 @@ data class Post (
     val likes: Int = 0, //У поста должны быть лайки
     val shares: Int = 0, //У поста должны быть ропосты
     val views: Int = 0, //У поста должны быть просмотры
+    val video: String = "", //Ссылка на видео
 )

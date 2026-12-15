@@ -1,5 +1,7 @@
 package ru.netology.nmedia.repository
 
+import android.content.Intent
+import androidx.core.net.toUri
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import org.w3c.dom.Text
@@ -87,6 +89,7 @@ class PostRepositoryInMemoryImpl :
             likes = 99,
             shares = 100,
             views = 1234,
+            video = "https://rutube.ru/video/6550a91e7e523f9503bed47e4c46d0cb"
         ),
         Post(
             id = 8,
@@ -97,6 +100,7 @@ class PostRepositoryInMemoryImpl :
             likes = 1000,
             shares = 999,
             views = 100_000,
+            video = "https://rutube.ru/video/6550a91e7e523f9503bed47e4c46d0cb"
         ),
     ).reversed()
 
@@ -155,6 +159,10 @@ class PostRepositoryInMemoryImpl :
             //оставляем без изменений, либо заменяем содержимое content
         }
         data.value = posts // Обязательно уведомляем LiveData
+    }
+
+    override fun playVideo(post: Post) {
+        data.value = posts
     }
 
     /**

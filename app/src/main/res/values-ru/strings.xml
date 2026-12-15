@@ -19,6 +19,9 @@
     <string name="menu_post_edit">Редактировать</string>
     <string name="edit_post">Редактировать пост</string>
     <string name="chooser_share_post">Выберите способ поделится публикацией</string>
+    <string name="post_video_image">Превью для видео</string>
+    <string name="play_video">Воспроизвести видео</string>
+    <string name="unable_to_play_the_video">Не возможно воспроизвести видео</string>
 
 
 </resources>

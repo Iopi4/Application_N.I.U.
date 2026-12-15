@@ -18,6 +18,9 @@
     <string name="menu_post_edit">Edit</string>
     <string name="edit_post">Edit Post</string>
     <string name="chooser_share_post">Chooser share post</string>
+    <string name="post_video_image">Post vedeo image</string>
+    <string name="play_video">Play video</string>
+    <string name="unable_to_play_the_video">Unable to play the video</string>
 
 
 </resources>

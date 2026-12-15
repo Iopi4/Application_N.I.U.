@@ -15,6 +15,7 @@ private val empty = Post(
     likes = 0,
     shares = 0,
     views = 0,
+    video = "",
 )
 
 

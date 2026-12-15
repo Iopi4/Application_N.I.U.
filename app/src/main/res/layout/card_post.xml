@@ -7,6 +7,7 @@
     android:layout_height="wrap_content"
     android:padding="@dimen/common_spacing">
 
+    <!-- ГРУППА ПОДПИСИ ПОСТА -->
     <!-- Автар -->
     <ImageView
         android:id="@+id/avatar"
@@ -62,13 +63,71 @@
         android:layout_height="wrap_content"
         app:barrierDirection="bottom"
         app:constraint_referenced_ids="avatar,published,menu" />
-    <!-- Содержание поста -->
+
+    <!-- ГРУППА ВИДЕО ПОСТА -->
+    <!-- Группа видео: картинка + кнопка Play -->
+    <androidx.constraintlayout.widget.Group
+        android:id="@+id/video_group"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:constraint_referenced_ids="image_video,icon_play,text_video,barrier_video " />
+
+    <!-- Обложка-заглушка -->
+    <ImageView
+        android:id="@+id/image_video"
+        android:layout_width="0dp"
+        android:layout_height="211dp"
+        android:layout_marginTop="8dp"
+        android:contentDescription="@string/post_video_image"
+        android:scaleType="centerCrop"
+        android:src="@drawable/image_video_placeholder"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/barrier_header" />
+
+    <!-- Кнопка Play поверх обложки, на всю её площадь -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/icon_play"
+        style="@style/Widget.AppTheme.IconButtonPlay"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/post_video_image"
+        app:icon="@drawable/ic_play_arrow_48"
+        app:iconSize="@dimen/icon_button_max_size"
+        app:layout_constraintBottom_toBottomOf="@+id/image_video"
+        app:layout_constraintEnd_toEndOf="@+id/image_video"
+        app:layout_constraintStart_toStartOf="@+id/image_video"
+        app:layout_constraintTop_toTopOf="@+id/image_video" />
+
+    <!-- Заголовок видео -->
+    <TextView
+        android:id="@+id/text_video"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:textColor="@color/light_blue"
+        android:textStyle="bold"
+        android:layout_marginBottom="@dimen/common_spacing"
+        app:layout_constraintEnd_toEndOf="@+id/image_video"
+        app:layout_constraintStart_toStartOf="@+id/image_video"
+        app:layout_constraintTop_toBottomOf="@+id/barrier_video"
+        tools:text="@sample/posts.json/data/published" />
+
+    <!-- Барьер: нижняя граница блока видео (или заголовка, если видео скрыто) -->
+    <androidx.constraintlayout.widget.Barrier
+        android:id="@+id/barrier_video"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:barrierDirection="bottom"
+        app:constraint_referenced_ids="image_video,text_video" />
+
+    <!-- Текст поста-->
     <TextView
         android:id="@+id/content"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        app:layout_constraintTop_toBottomOf="@+id/barrier_header"
+        android:layout_marginTop="@dimen/common_spacing"
+        app:layout_constraintTop_toBottomOf="@+id/text_video"
         tools:text="@sample/posts.json/data/content" />
 
     <!--Иконка "Сердце" (Лайк) + счётчик в тексте кнопки

@@ -1,6 +1,6 @@
 package ru.netology.nmedia.adapter
 
-import android.R.attr.author
+import android.view.View
 import androidx.appcompat.widget.PopupMenu
 import androidx.recyclerview.widget.RecyclerView
 import ru.netoligy.nmedia.dto.Post
@@ -41,6 +41,9 @@ class PostViewHolder(
             iconLike.text = formatCount(post.likes)
             iconShare.text = formatCount(post.shares)
             iconView.text = formatCount(post.views)
+            //Передаем текстовое описание ссылки
+            textVideo.text = post.video
+
 
             //У кнопки iconLike вызовем метод isChecked, и будем присваивать ему значение из метода likedByMe
             iconLike.isChecked = post.likedByMe
@@ -80,6 +83,24 @@ class PostViewHolder(
 
                 }.show() //Показать меню на экране
             }
-        }
+
+            //ОБРАБОТЧИК ВИДЕО
+            if (post.video == "") {
+                binding.videoGroup.visibility = View.GONE
+                binding.imageVideo.visibility = View.GONE
+            }
+            else{
+                binding.videoGroup.visibility = View.VISIBLE
+                binding.imageVideo.visibility = View.VISIBLE
+            }
+            //Слушатель нажатий по кнопке Play
+            iconPlay.setOnClickListener {
+                OnInteractionListener.playVideo(post)
+            }
+            //Слушатель нажатий по изображению к видео
+            imageVideo.setOnClickListener {
+                OnInteractionListener.playVideo(post)
+            }
+                    }
     }
 }
