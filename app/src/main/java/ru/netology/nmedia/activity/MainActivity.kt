@@ -1,7 +1,9 @@
 package ru.netology.nmedia.activity
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
@@ -106,8 +108,12 @@ class MainActivity : AppCompatActivity() {
 
             //Переопределение функции воспроизведения видео
             override fun playVideo(post: Post) {
-                val intent = Intent (Intent.ACTION_VIEW, post.video.toUri())
-                startActivity(intent)
+                val url = post.video ?: return
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
+                } catch (e: ActivityNotFoundException) {
+                    Toast.makeText(this@MainActivity, R.string.unable_to_play_the_video, Toast.LENGTH_LONG).show()
+                }
             }
         }
         )

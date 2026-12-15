@@ -41,8 +41,6 @@ class PostViewHolder(
             iconLike.text = formatCount(post.likes)
             iconShare.text = formatCount(post.shares)
             iconView.text = formatCount(post.views)
-            //Передаем текстовое описание ссылки
-            textVideo.text = post.video
 
 
             //У кнопки iconLike вызовем метод isChecked, и будем присваивать ему значение из метода likedByMe
@@ -85,22 +83,18 @@ class PostViewHolder(
             }
 
             //ОБРАБОТЧИК ВИДЕО
-            if (post.video == "") {
-                binding.videoGroup.visibility = View.GONE
-                binding.imageVideo.visibility = View.GONE
+            val hasVideo = !post.video.isNullOrBlank()
+            videoGroup.visibility = if (hasVideo) View.VISIBLE else View.GONE
+
+            if (hasVideo) {
+                textVideo.text = post.video
+                val openVideo = View.OnClickListener { OnInteractionListener.playVideo(post) }
+                iconPlay.setOnClickListener(openVideo)
+                imageVideo.setOnClickListener(openVideo)
+            } else {
+                iconPlay.setOnClickListener(null)
+                imageVideo.setOnClickListener(null)
             }
-            else{
-                binding.videoGroup.visibility = View.VISIBLE
-                binding.imageVideo.visibility = View.VISIBLE
-            }
-            //Слушатель нажатий по кнопке Play
-            iconPlay.setOnClickListener {
-                OnInteractionListener.playVideo(post)
-            }
-            //Слушатель нажатий по изображению к видео
-            imageVideo.setOnClickListener {
-                OnInteractionListener.playVideo(post)
-            }
-                    }
+        }
     }
 }

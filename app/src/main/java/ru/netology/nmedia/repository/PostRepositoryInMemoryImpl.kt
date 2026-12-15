@@ -1,10 +1,7 @@
 package ru.netology.nmedia.repository
 
-import android.content.Intent
-import androidx.core.net.toUri
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import org.w3c.dom.Text
 import ru.netoligy.nmedia.dto.Post
 
 
@@ -15,8 +12,6 @@ class PostRepositoryInMemoryImpl :
      * 2. Нужно реализовать поведение функции Like
      *    Уведомлять подписчиков об изменении
      */
-
-    private var nextId: Long = 0
 
     //1. Подписываемся на Post. Создаем изменяемый объект нашего класса Post
     private var posts = listOf(
@@ -105,6 +100,12 @@ class PostRepositoryInMemoryImpl :
     ).reversed()
 
 
+    /**
+    Первый новый пост получит id = 1, но пост с id = 1 уже есть в списке.
+    likeById, removeById, edit — они будут менять/удалять сразу оба поста с одинаковым ID.
+    Присовим nextId максимальным существующим ID:
+     */
+    private var nextId: Long = posts.maxOfOrNull { it.id } ?:0L
 
     //Создадим объект реализующий LiveData, т.е. подпишемся на изменения в Post
     private val data = MutableLiveData(posts) // Изменяемая "коробка" с данными.
@@ -154,15 +155,13 @@ class PostRepositoryInMemoryImpl :
        }
 
         posts = posts.map {
-            if (it.id != post.id) it else it.copy(content = post.content)
             //Если id поста который нам попался не равен id поста, который мы редактируем, то
             //оставляем без изменений, либо заменяем содержимое content
+            //3.2 Добавлено сохранение видео, иначе после редактирования поста, видео не сохраняется.
+            if (it.id != post.id) it else it.copy(content = post.content, video = post.video)
+
         }
         data.value = posts // Обязательно уведомляем LiveData
-    }
-
-    override fun playVideo(post: Post) {
-        data.value = posts
     }
 
     /**

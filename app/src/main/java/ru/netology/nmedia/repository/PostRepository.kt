@@ -17,8 +17,6 @@ interface PostRepository {
 
     fun save (post: Post) //метод сохранения поста
 
-    fun playVideo(post: Post) //метод воспроизведения видео поста
-
     /**
      * PostRepository нужен, чтобы изменять данные можно было только через методы этого репозитория, например like()
      */
